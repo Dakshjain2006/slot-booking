@@ -1,0 +1,21 @@
+{
+  "name": "slot-booking",
+  "version": "1.0.0",
+  "description": "Room booking system that prevents double bookings at the database level",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "setup": "node src/setup.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "pg": "^8.23.1"
+  }
+}

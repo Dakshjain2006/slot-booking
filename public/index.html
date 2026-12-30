@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Room booking</h1>
+    <div id="account" hidden>
+      <span id="user-name"></span>
+      <button id="logout" type="button" class="plain">Log out</button>
+    </div>
+  </header>
+  <main>
+    <p id="message" role="status" hidden></p>
+
+    <form id="auth-form" hidden>
+      <h2 id="auth-title">Log in</h2>
+      <label id="name-field" hidden>Name <input name="name" maxlength="80" autocomplete="name"></label>
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <label>Password <input name="password" type="password" required maxlength="128" autocomplete="current-password"></label>
+      <button id="auth-submit">Log in</button>
+      <button id="auth-switch" type="button" class="plain">Create an account</button>
+    </form>
+
+    <div id="booking-area" hidden>
+      <section>
+        <h2>Book a room</h2>
+        <form id="booking-form">
+          <label>Room <select name="room" required></select></label>
+          <label>Date <input name="date" type="date" required></label>
+          <label>Start <input name="time" type="time" step="1800" required value="10:00"></label>
+          <label>Length
+            <select name="minutes">
+              <option value="30">30 minutes</option>
+              <option value="60" selected>1 hour</option>
+              <option value="120">2 hours</option>
+              <option value="240">4 hours</option>
+            </select>
+          </label>
+          <button>Book</button>
+        </form>
+        <h3>Already taken that day</h3>
+        <ul id="busy"></ul>
+      </section>
+      <section>
+        <h2>My upcoming bookings</h2>
+        <ul id="mine"></ul>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
